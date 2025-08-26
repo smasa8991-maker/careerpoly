@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerPoly: Start Your Journey</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .container {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  h1 { text-align: center; color: #ff6f61; margin-bottom: 15px; }
+  h2 { color: #ff6f61; margin: 15px 0 10px; }
+  label { display: block; margin: 8px 0 5px; font-weight: 600; }
+  input[type="text"], input[type="email"], select {
+    width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; margin-bottom: 10px;
+  }
+  .options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+  .options label {
+    background: #ffe0d4; padding: 10px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+  }
+  .options input { margin-right: 10px; }
+  .options label:hover { background: #ffb199; }
+  button {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: #ff6f61; color: white; font-size: 16px; cursor: pointer; margin-top: 10px;
+  }
+  button:hover { background: #ff3b2f; }
+  .question-page { display: none; text-align: left; }
+  .question-page.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Start Page -->
+  <div id="startPage" class="question-page active">
+    <h1>Welcome to CareerPoly!</h1>
+    <p>Start your journey to discover your best career path.</p>
+    <button onclick="nextPage()">Start Your Journey</button>
+  </div>
+
+  <!-- All questions -->
+  <div id="page1" class="question-page">
+    <h2>Personal Info</h2>
+    <label for="name">Name / Nickname:</label>
+    <input type="text" id="name" placeholder="Your name or nickname">
+    <label for="age">Age / Year in School:</label>
+    <input type="text" id="age" placeholder="e.g. 16, Sophomore">
+    <label for="gender">Gender (Optional):</label>
+    <select id="gender">
+      <option value="">Prefer not to say</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="nonbinary">Non-binary</option>
+    </select>
+    <label for="email">Email (Optional):</label>
+    <input type="email" id="email" placeholder="Enter email">
+    <label for="location">City / Location (Optional):</label>
+    <input type="text" id="location" placeholder="City or Country">
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page2" class="question-page">
+    <h2>1. What excites you most about the future?</h2>
+    <div class="options">
+      <label><input type="radio" name="future" value="Exploring new ideas"> Exploring new ideas</label>
+      <label><input type="radio" name="future" value="Helping others"> Helping others</label>
+      <label><input type="radio" name="future" value="Leading projects or people"> Leading projects or people</label>
+      <label><input type="radio" name="future" value="Creating art, games, or media"> Creating art, games, or media</label>
+      <label><input type="radio" name="future" value="Solving problems or puzzles"> Solving problems or puzzles</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page3" class="question-page">
+    <h2>2. Which subjects or activities do you enjoy most?</h2>
+    <div class="options">
+      <label><input type="checkbox" name="subjects" value="Science & Technology"> Science & Technology</label>
+      <label><input type="checkbox" name="subjects" value="Math & Logic"> Math & Logic</label>
+      <label><input type="checkbox" name="subjects" value="Arts & Creativity"> Arts & Creativity</label>
+      <label><input type="checkbox" name="subjects" value="Writing & Communication"> Writing & Communication</label>
+      <label><input type="checkbox" name="subjects" value="Social Studies & People"> Social Studies & People</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page4" class="question-page">
+    <h2>3. How would you describe yourself?</h2>
+    <div class="options">
+      <label><input type="radio" name="self" value="Team player"> Team player</label>
+      <label><input type="radio" name="self" value="Independent worker"> Independent worker</label>
+      <label><input type="radio" name="self" value="Creative thinker"> Creative thinker</label>
+      <label><input type="radio" name="self" value="Analytical thinker"> Analytical thinker</label>
+      <label><input type="radio" name="self" value="Leader"> Leader</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page5" class="question-page">
+    <h2>4. What motivates you the most?</h2>
+    <div class="options">
+      <label><input type="radio" name="motivation" value="Learning new things"> Learning new things</label>
+      <label><input type="radio" name="motivation" value="Making an impact"> Making an impact</label>
+      <label><input type="radio" name="motivation" value="Earning money"> Earning money</label>
+      <label><input type="radio" name="motivation" value="Recognition & achievement"> Recognition & achievement</label>
+      <label><input type="radio" name="motivation" value="Freedom & flexibility"> Freedom & flexibility</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page6" class="question-page">
+    <h2>5. Which type of work environment do you prefer?</h2>
+    <div class="options">
+      <label><input type="radio" name="environment" value="Structured and organized"> Structured and organized</label>
+      <label><input type="radio" name="environment" value="Flexible and creative"> Flexible and creative</label>
+      <label><input type="radio" name="environment" value="Fast-paced and dynamic"> Fast-paced and dynamic</label>
+      <label><input type="radio" name="environment" value="Calm and steady"> Calm and steady</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page7" class="question-page">
+    <h2>6. What matters most to you in a career? (Select top 3)</h2>
+    <div class="options">
+      <label><input type="checkbox" name="careerValues" value="Job security"> Job security</label>
+      <label><input type="checkbox" name="careerValues" value="Passion & interest"> Passion & interest</label>
+      <label><input type="checkbox" name="careerValues" value="Creativity & innovation"> Creativity & innovation</label>
+      <label><input type="checkbox" name="careerValues" value="Helping others"> Helping others</label>
+      <label><input type="checkbox" name="careerValues" value="Career growth & opportunities"> Career growth & opportunities</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page8" class="question-page">
+    <h2>7. Do you already have a career in mind?</h2>
+    <div class="options">
+      <label><input type="radio" name="careerMind" value="Yes, I know exactly what I want"> Yes, I know exactly what I want</label>
+      <label><input type="radio" name="careerMind" value="I have some ideas"> I have some ideas</label>
+      <label><input type="radio" name="careerMind" value="I’m not sure yet"> I’m not sure yet</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page9" class="question-page">
+    <h2>8. Are you open to exploring careers you haven’t thought about before?</h2>
+    <div class="options">
+      <label><input type="radio" name="explore" value="Absolutely"> Absolutely</label>
+      <label><input type="radio" name="explore" value="Maybe"> Maybe</label>
+      <label><input type="radio" name="explore" value="Not really"> Not really</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page10" class="question-page">
+    <h2>9. How do you like to learn new skills?</h2>
+    <div class="options">
+      <label><input type="radio" name="learn" value="Reading & research"> Reading & research</label>
+      <label><input type="radio" name="learn" value="Hands-on practice"> Hands-on practice</label>
+      <label><input type="radio" name="learn" value="Watching videos or tutorials"> Watching videos or tutorials</label>
+      <label><input type="radio" name="learn" value="Group discussions & collaboration"> Group discussions & collaboration</label>
+    </div>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div id="page11" class="question-page">
+    <h2>10. Where would you like your future career to take place?</h2>
+    <div class="options">
+      <label><input type="radio" name="careerPlace" value="Locally / in my city"> Locally / in my city</label>
+      <label><input type="radio" name="careerPlace" value="Anywhere in my country"> Anywhere in my country</label>
+      <label><input type="radio" name="careerPlace" value="International / anywhere in the world"> International / anywhere in the world</label>
+      <label><input type="radio" name="careerPlace" value="Remote / flexible location"> Remote / flexible location</label>
+    </div>
+    <button onclick="submitSurvey()">Submit</button>
+  </div>
+
+</div>
+
+<script>
+  let currentPage = 0;
+  const pages = document.querySelectorAll('.question-page');
+
+  function nextPage() {
+    pages[currentPage].classList.remove('active');
+    currentPage++;
+    if(currentPage < pages.length) {
+      pages[currentPage].classList.add('active');
+    }
+  }
+
+  function submitSurvey() {
+    alert("Thanks! Your survey has been submitted.");
+  }
+</script>
+
+</body>
+</html>
